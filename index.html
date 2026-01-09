@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management System</title>
+    <!-- Link to global styles and JavaScript -->
+    <link rel="stylesheet" href="/assets/styles/global.css">
+    <script src="/bundle.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Basic structure for routing with HTML5 history API -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#/" class="nav-link">Home</a></li>
+            <li><a href="#/courses" class="nav-link">Courses</a></li>
+            <li><a href="#/students" class="nav-link">Students</a></li>
+            <li><a href="#/analytics" class="nav-link">Analytics</a></li>
+        </ul>
+    </nav>
+
+    <!-- Placeholder for content to be rendered -->
+    <div id="content"></div>
+
+    <!-- Script to handle routing and rendering -->
+    <script type="module">
+        // Function to render the appropriate component based on URL hash
+        function renderComponent() {
+            const path = window.location.hash || '/';
+            switch (path) {
+                case '#/':
+                    return `<div id="course-content">Home content goes here</div>`;
+                case '#/courses':
+                    return `<div id="course-content">Courses content goes here</div>`;
+                case '#/students':
+                    return `<div id="course-content">Students content goes here</div>`;
+                case '#/analytics':
+                    return `<div id="course-content">Analytics content goes here</div>`;
+                default:
+                    return '<h1>Page not found</h1>';
+            }
+        }
+
+        // Render the component when the page loads
+        window.onload = () => {
+            const componentHTML = renderComponent();
+            document.getElementById('content').innerHTML = componentHTML;
+        };
+
+        // Add event listener for hash changes to update content dynamically
+        window.addEventListener('hashchange', () => {
+            const componentHTML = renderComponent();
+            document.getElementById('content').innerHTML = componentHTML;
+        });
+    </script>
+</body>
+</html>
